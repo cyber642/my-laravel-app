@@ -1,7 +1,7 @@
 @extends('layouts.main')
 @section('content')
     <div>
-        <form action="{{route('place.update', $place->id)}}" method="put">
+        <form action="{{route('place.update', $place->id)}}" method="post">
             @csrf
             @method('PUT')
             <div class="mb-3">
@@ -10,10 +10,9 @@
             </div>
             <div class="mb-3">
                 <label for="zone" class="form-label">Зона</label>
-                <select name="zone" id="status" class="form-select">
-                    <option selected disabled>{{$place->zone}}</option>
-                    <option value="main">Main</option>
-                    <option value="vip">Vip</option>
+                <select name="zone" class="form-select">
+                    <option value="main" {{ $place->zone == 'main' ? 'selected' : '' }}>Main</option>
+                    <option value="vip" {{ $place->zone == 'vip' ? 'selected' : '' }}>Vip</option>
                 </select>
             </div>
             <div class="mb-3">
@@ -34,11 +33,10 @@
             </div>
             <div class="mb-3">
                 <label for="status" class="form-label">Статус</label>
-                <select name="status" id="status" class="form-select">
-                    <option selected disabled>{{$place->status}}</option>
-                    <option value="available">Available</option>
-                    <option value="occupied">Occupied</option>
-                    <option value="maintenance">Maintenance</option>
+                <select name="status" class="form-select">
+                    <option value="available" {{ $place->status == 'available' ? 'selected' : '' }}>Available</option>
+                    <option value="occupied" {{ $place->status == 'occupied' ? 'selected' : '' }}>Occupied</option>
+                    <option value="maintenance" {{ $place->status == 'maintenance' ? 'selected' : '' }}>Maintenance</option>
                 </select>
             </div>
 

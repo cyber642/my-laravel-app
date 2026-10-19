@@ -42,7 +42,7 @@ class PlaceController
 
     public function update(Place $place){
         $data=request()->validate([
-            'number'=>'integer',
+            'number'=>'numeric',
             'zone'=>'string',
             'cpu'=>'string',
             'gpu'=>'string',
@@ -51,7 +51,7 @@ class PlaceController
             'status'=>'string',
 
         ]);
-        $palce->update($data);
+        $place->update($data);
         return redirect()->route('place.show', $place->id);
     }
 
