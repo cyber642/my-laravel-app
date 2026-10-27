@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PlaceController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 /*
@@ -26,6 +27,13 @@ Route::get('/places/{place}/edit', [PlaceController::class, 'edit'])->name('plac
 Route::put('/places/{place}', [PlaceController::class, 'update'])->name('place.update');
 Route::delete('/places/{place}', [PlaceController::class, 'destroy'])->name('place.delete');
 
+Route::get('/users', [UserController::class, 'index'])->name('user.index');
+Route::get('/users/create', [UserController::class, 'create'])->name('user.create');
+Route::post('/users', [UserController::class, 'store'])->name('user.store');
+Route::get('/users/{user}', [UserController::class, 'show'])->name('user.show');
+Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
+Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.delete');
 
 Route::get('/main', [MainController::class, 'index'])->name('main.index');
 

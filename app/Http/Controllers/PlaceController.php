@@ -42,7 +42,7 @@ class PlaceController
 
     public function update(Place $place){
         $data=request()->validate([
-            'number'=>'numeric',
+            'number'=>'integer',
             'zone'=>'string',
             'cpu'=>'string',
             'gpu'=>'string',
