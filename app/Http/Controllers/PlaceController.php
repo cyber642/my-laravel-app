@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Place;
+use Illuminate\Validation\Rule;
+
 class PlaceController
 {
     public function index()
@@ -18,15 +20,14 @@ class PlaceController
 
     public function store()
     {
-        $data=request()->validate([
-           'number'=>'integer',
-           'zone'=>'string',
-           'cpu'=>'string',
-           'gpu'=>'string',
-           'ram_gb'=>'integer',
-           'price_per_hour'=>'integer',
-           'status'=>'string',
-
+        $data = request()->validate([
+           'number' => ['required', 'integer', 'min:1', 'unique:places,number'],
+           'zone' => ['required', 'in:main,vip'],
+           'cpu' => ['nullable', 'string', 'max:100'],
+           'gpu' => ['nullable', 'string', 'max:100'],
+           'ram_gb' => ['nullable', 'integer', 'min:1', 'max:32767'],
+           'price_per_hour' => ['required', 'integer', 'min:0'],
+           'status' => ['sometimes', 'in:available,occupied,maintenance'],
         ]);
         Place::create($data);
         return redirect()->route('place.index');
@@ -41,15 +42,19 @@ class PlaceController
     }
 
     public function update(Place $place){
-        $data=request()->validate([
-            'number'=>'integer',
-            'zone'=>'string',
-            'cpu'=>'string',
-            'gpu'=>'string',
-            'ram_gb'=>'integer',
-            'price_per_hour'=>'integer',
-            'status'=>'string',
-
+        $data = request()->validate([
+            'number' => [
+                'required',
+                'integer',
+                'min:1',
+                Rule::unique('places', 'number')->ignore($place->id),
+            ],
+            'zone' => ['required', 'in:main,vip'],
+            'cpu' => ['nullable', 'string', 'max:100'],
+            'gpu' => ['nullable', 'string', 'max:100'],
+            'ram_gb' => ['nullable', 'integer', 'min:1', 'max:32767'],
+            'price_per_hour' => ['required', 'integer', 'min:0'],
+            'status' => ['required', 'in:available,occupied,maintenance'],
         ]);
         $place->update($data);
         return redirect()->route('place.show', $place->id);

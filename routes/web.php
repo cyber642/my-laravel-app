@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GameController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\UserController;
@@ -36,6 +37,14 @@ Route::get('/tariffs/{tariff}/edit', [TariffController::class, 'edit'])->name('t
 Route::put('/tariffs/{tariff}', [TariffController::class, 'update'])->name('tariff.update');
 Route::delete('/tariffs/{tariff}', [TariffController::class, 'destroy'])->name('tariff.delete');
 
+Route::get('/games', [GameController::class, 'index'])->name('game.index');
+Route::get('/games/create', [GameController::class, 'create'])->name('game.create');
+Route::post('/games', [GameController::class, 'store'])->name('game.store');
+Route::get('/games/{game}', [GameController::class, 'show'])->name('game.show');
+Route::get('/games/{game}/edit', [GameController::class, 'edit'])->name('game.edit');
+Route::put('/games/{game}', [GameController::class, 'update'])->name('game.update');
+Route::delete('/games/{game}', [GameController::class, 'destroy'])->name('game.delete');
+
 Route::get('/users', [UserController::class, 'index'])->name('user.index');
 Route::get('/users/create', [UserController::class, 'create'])->name('user.create');
 Route::post('/users', [UserController::class, 'store'])->name('user.store');
@@ -43,6 +52,9 @@ Route::get('/users/{user}', [UserController::class, 'show'])->name('user.show');
 Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
 Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.delete');
+Route::get('/len', [UserController::class, 'len'])->name('user.len');
+
+
 
 Route::get('/main', [MainController::class, 'index'])->name('main.index');
 

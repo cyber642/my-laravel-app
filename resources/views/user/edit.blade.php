@@ -6,19 +6,23 @@
             @method('PUT')
             <div class="row mb-3">
                 <label for="name" class="form-label">Имя</label>
-                <input type="text" name="name" class="form-control" id="name" value="{{$user->name}}">
+                <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" id="name" value="{{ old('name', $user->name) }}">
+                @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="text" name="email" class="form-control" id="email" value="{{$user->email}}">
+                <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" id="email" value="{{ old('email', $user->email) }}">
+                @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
                 <label for="password" class="form-label">Password</label>
-                <input type="text" name="password" class="form-control" id="password" value="{{$user->password}}">
+                <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" value="{{$user->password}}">
+                @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
                 <label for="phone" class="form-label">Телефон</label>
-                <input type="number" name="phone" class="form-control" id="phone" value="{{$user->phone}}">
+                <input type="tel" name="phone" class="form-control @error('phone') is-invalid @enderror" id="phone" value="{{ old('phone', $user->phone) }}">
+                @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
             <button type="submit" class="btn btn-danger mt-3">Изменить</button>
