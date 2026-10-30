@@ -6,6 +6,7 @@ use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\TariffController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -26,6 +27,14 @@ Route::get('/places/{place}', [PlaceController::class, 'show'])->name('place.sho
 Route::get('/places/{place}/edit', [PlaceController::class, 'edit'])->name('place.edit');
 Route::put('/places/{place}', [PlaceController::class, 'update'])->name('place.update');
 Route::delete('/places/{place}', [PlaceController::class, 'destroy'])->name('place.delete');
+
+Route::get('/tariffs', [TariffController::class, 'index'])->name('tariff.index');
+Route::get('/tariffs/create', [TariffController::class, 'create'])->name('tariff.create');
+Route::post('/tariffs', [TariffController::class, 'store'])->name('tariff.store');
+Route::get('/tariffs/{tariff}', [TariffController::class, 'show'])->name('tariff.show');
+Route::get('/tariffs/{tariff}/edit', [TariffController::class, 'edit'])->name('tariff.edit');
+Route::put('/tariffs/{tariff}', [TariffController::class, 'update'])->name('tariff.update');
+Route::delete('/tariffs/{tariff}', [TariffController::class, 'destroy'])->name('tariff.delete');
 
 Route::get('/users', [UserController::class, 'index'])->name('user.index');
 Route::get('/users/create', [UserController::class, 'create'])->name('user.create');
