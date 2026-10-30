@@ -1,7 +1,10 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\User;
+use Illuminate\Validation\Rule;
+
 class UserController
 {
     public function index()
@@ -22,10 +25,10 @@ class UserController
     public function store()
     {
         $data = request()->validate([
-            'name' => 'string',
-            'email' => 'string',
-            'password' => 'string',
-            'phone' => 'string',
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:6', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20', 'unique:users,phone'],
         ]);
 
         User::create($data);
@@ -38,11 +41,20 @@ class UserController
 
     public function update(User $user){
         $data = request()->validate([
-            'name' => 'string',
-            'email' => 'string',
-            'password' => 'string',
-            'phone' => 'string',
-
+            'name' => ['required', 'string', 'max:255'],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
+            'password' => ['required', 'string', 'min:6', 'max:255'],
+            'phone' => [
+                'nullable',
+                'string',
+                'max:20',
+                Rule::unique('users', 'phone')->ignore($user->id),
+            ],
         ]);
 
         $user->update($data);
@@ -53,6 +65,7 @@ class UserController
         $user->delete();
         return redirect()->route('user.index');
     }
+
 
 
 }

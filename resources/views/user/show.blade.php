@@ -16,5 +16,7 @@
                 <input type="submit" value="Удалить" class="btn btn-danger">
             </form>
         </div>
+
+
     </div>
 @endsection
