@@ -21,15 +21,18 @@
                            <a class="nav-link active" aria-current="page" href="{{route('place.index')}}">Главная</a>
                        </li>
                        <li class="nav-item">
-                           <a class="nav-link" href="#">Рекомендуемые</a>
+                           <a class="nav-link" href="{{route('user.index')}}">Пользователи</a>
                        </li>
                        <li class="nav-item">
-                           <a class="nav-link" href="#">Цена</a>
+                           <a class="nav-link" href="{{route('tariff.index')}}">Цена</a>
+                       </li>
+                       <li class="nav-item">
+                           <a class="nav-link" href="{{route('game.index')}}">Игры</a>
+                       </li>
+                       <li class="nav-item">
+                           <a class="nav-link" href="{{route('booking.index')}}">Бронирование</a>
                        </li>
                    </ul>
-                   <span class="navbar-text">
-        Что то можно сюда сунуть
-      </span>
                </div>
            </div>
        </nav>
