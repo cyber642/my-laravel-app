@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\UserController;
@@ -20,6 +21,14 @@ use App\Http\Controllers\TariffController;
 */
 
 Route::get('/', [MainController::class, 'index'])->name('home');
+
+Route::get('/bookings', [BookingController::class, 'index'])->name('booking.index');
+Route::get('/bookings/create', [BookingController::class, 'create'])->name('booking.create');
+Route::post('/bookings', [BookingController::class, 'store'])->name('booking.store');
+Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('booking.show');
+Route::get('/bookings/{booking}/edit', [BookingController::class, 'edit'])->name('booking.edit');
+Route::put('/bookings/{booking}', [BookingController::class, 'update'])->name('booking.update');
+Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])->name('booking.delete');
 
 Route::get('/places', [PlaceController::class, 'index'])->name('place.index');
 Route::get('/places/create', [PlaceController::class, 'create'])->name('place.create');
@@ -52,7 +61,6 @@ Route::get('/users/{user}', [UserController::class, 'show'])->name('user.show');
 Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
 Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.delete');
-Route::get('/len', [UserController::class, 'len'])->name('user.len');
 
 
 
