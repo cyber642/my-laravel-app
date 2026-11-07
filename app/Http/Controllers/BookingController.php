@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Place;
+use App\Models\Tariff;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
 
@@ -19,9 +20,10 @@ class BookingController
     public function create()
     {
         $users = User::all();
+        $tariffs = Tariff::all();
         $places = Place::all();
 
-        return view('booking.create', compact('users', 'places'));
+        return view('booking.create', compact('users', 'tariffs', 'places'));
     }
 
     public function store()
@@ -39,16 +41,17 @@ class BookingController
     public function edit(Booking $booking)
     {
         $users = User::all();
+        $tariffs = Tariff::all();
         $places = Place::all();
 
-        return view('booking.edit', compact('booking', 'users', 'places'));
+        return view('booking.edit', compact('booking', 'users', 'tariffs', 'places'));
     }
 
     public function update(Booking $booking)
     {
         $booking->update($this->validatedData($booking));
 
-        return redirect()->route('booking.show', $booking->id);
+        return route('booking.show', $booking->id);
     }
 
     public function destroy(Booking $booking)

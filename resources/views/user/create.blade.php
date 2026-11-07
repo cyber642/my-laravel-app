@@ -9,12 +9,12 @@
                 @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
-                <label for="email" class="form-label">Email</label>
+                <label for="email" class="form-label">Почта</label>
                 <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" id="email" value="{{ old('email') }}" placeholder="Email">
                 @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
-                <label for="password" class="form-label">Password</label>
+                <label for="password" class="form-label">Пароль</label>
                 <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" placeholder="Password">
                 @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
@@ -24,7 +24,7 @@
                 @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
-            <button type="submit" class="btn btn-danger mt-3">Создать</button>
+            <button type="submit" class="btn btn-dark">Создать</button>
 
             <a href="{{route('user.index')}}" class="btn btn-dark">назад</a>
         </form>

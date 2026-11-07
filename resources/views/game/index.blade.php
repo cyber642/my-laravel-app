@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
         <div><a href="{{ route('game.create') }}" class="btn btn-dark">Создать игру</a></div>
         @foreach($games as $game)

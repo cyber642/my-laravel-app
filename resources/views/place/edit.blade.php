@@ -33,16 +33,11 @@
                 @error('ram_gb')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="mb-3">
-                <label for="price_per_hour" class="form-label">Цена за час</label>
-                <input type="number" name="price_per_hour" class="form-control @error('price_per_hour') is-invalid @enderror" id="price_per_hour" value="{{ old('price_per_hour', $place->price_per_hour) }}" min="0">
-                @error('price_per_hour')<div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
-            <div class="mb-3">
                 <label for="status" class="form-label">Статус</label>
                 <select name="status" id="status" class="form-select @error('status') is-invalid @enderror">
-                    <option value="available" {{ old('status', $place->status) === 'available' ? 'selected' : '' }}>Available</option>
-                    <option value="occupied" {{ old('status', $place->status) === 'occupied' ? 'selected' : '' }}>Occupied</option>
-                    <option value="maintenance" {{ old('status', $place->status) === 'maintenance' ? 'selected' : '' }}>Maintenance</option>
+                    <option value="available" {{ old('status', $place->status) === 'available' ? 'selected' : '' }}>Доступно</option>
+                    <option value="occupied" {{ old('status', $place->status) === 'occupied' ? 'selected' : '' }}>Занято</option>
+                    <option value="maintenance" {{ old('status', $place->status) === 'maintenance' ? 'selected' : '' }}>На обслуживании</option>
                 </select>
                 @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>

@@ -10,12 +10,12 @@
                 @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
-                <label for="email" class="form-label">Email</label>
+                <label for="email" class="form-label">Почта</label>
                 <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" id="email" value="{{ old('email', $user->email) }}">
                 @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="row mb-3">
-                <label for="password" class="form-label">Password</label>
+                <label for="password" class="form-label">Пароль</label>
                 <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" value="{{$user->password}}">
                 @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>

@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
         <div>Пользователь: {{ $booking->user->name }}</div>
         <div>Место: {{ $booking->place->number }}</div>

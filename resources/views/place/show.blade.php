@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
         <div>{{$place->number}}. {{$place->zone}}</div>
         <div>{{$place->cpu}}/{{$place->gpu}}/{{$place->ram_gb}}</div>

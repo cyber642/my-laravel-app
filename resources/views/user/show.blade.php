@@ -1,9 +1,9 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
 
         <div>
-            ID: {{$user->id}}<br> Имя: {{$user->name}}<br> Email: {{$user->email}}<br> Phone: {{$user->phone}}
+            ID: {{$user->id}}<br> Имя: {{$user->name}}<br> Почта: {{$user->email}}<br> Телефон: {{$user->phone}} <br> Баланс: {{$user->balance}}₽
         </div>
 
 

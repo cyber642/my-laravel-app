@@ -28,7 +28,7 @@ class UserController
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:20', 'unique:users,phone'],
+            'phone' => ['nullable', 'string', 'max:20', 'regex:/^[\+\d\s\-\(\)]+$/u', 'unique:users,phone'],
         ]);
 
         User::create($data);
@@ -53,6 +53,7 @@ class UserController
                 'nullable',
                 'string',
                 'max:20',
+                'regex:/^[\+\d\s\-\(\)]+$/u',
                 Rule::unique('users', 'phone')->ignore($user->id),
             ],
         ]);

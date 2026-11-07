@@ -26,7 +26,6 @@ class PlaceController
            'cpu' => ['nullable', 'string', 'max:100'],
            'gpu' => ['nullable', 'string', 'max:100'],
            'ram_gb' => ['nullable', 'integer', 'min:1', 'max:32767'],
-           'price_per_hour' => ['required', 'integer', 'min:0'],
            'status' => ['sometimes', 'in:available,occupied,maintenance'],
         ]);
         Place::create($data);
@@ -53,7 +52,6 @@ class PlaceController
             'cpu' => ['nullable', 'string', 'max:100'],
             'gpu' => ['nullable', 'string', 'max:100'],
             'ram_gb' => ['nullable', 'integer', 'min:1', 'max:32767'],
-            'price_per_hour' => ['required', 'integer', 'min:0'],
             'status' => ['required', 'in:available,occupied,maintenance'],
         ]);
         $place->update($data);
