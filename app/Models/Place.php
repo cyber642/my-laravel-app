@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Place extends Model
 {
@@ -12,13 +13,14 @@ class Place extends Model
     protected $table = 'places';
     protected $guarded = false;
 
-    protected $fillable = [
-        'number',
-        'zone',
-        'cpu',
-        'gpu',
-        'ram_gb',
-        'price_per_hour',
-        'status',
-    ];
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class, 'place_id', 'id');
+    }
+
+    public function games()
+    {
+        return $this->belongsToMany(Game::class, 'game_places', 'place_id', 'game_id');
+    }
+
 }

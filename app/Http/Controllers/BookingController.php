@@ -66,6 +66,7 @@ class BookingController
         $data = request()->validate([
             'user_id' => ['required', 'integer', 'exists:users,id'],
             'place_id' => ['required', 'integer', 'exists:places,id'],
+            'tariff_id' => ['required', 'integer', 'exists:tariffs,id'],
             'starts_at' => ['required', 'date_format:Y-m-d\TH:i', 'after_or_equal:now'],
             'ends_at' => ['required', 'date_format:Y-m-d\TH:i', 'after:starts_at'],
             'status' => ['required', 'in:confirmed,completed,cancelled'],

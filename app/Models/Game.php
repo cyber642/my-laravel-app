@@ -10,10 +10,11 @@ class Game extends Model
     use HasFactory;
 
     protected $table = 'games';
+    protected $guarded = false;
 
-    protected $fillable = [
-        'name',
-        'genre',
-        'description',
-    ];
+    public function places()
+    {
+        return $this->belongsToMany(Place::class, 'game_places', 'place_id', 'game_id');
+    }
+
 }
