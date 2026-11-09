@@ -41,7 +41,18 @@
                 </select>
                 @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
-
+            <div class="mb-3">
+                <label class="form-label">Игры на этом месте</label>
+                @foreach($games as $game)
+                    <div class="form-check">
+                        <input type="checkbox" name="game_ids[]" value="{{ $game->id }}" id="game_{{ $game->id }}"
+                               class="form-check-input @error('game_ids') is-invalid @enderror"
+                               {{ in_array($game->id, old('game_ids', $place->games->pluck('id')->toArray())) ? 'checked' : '' }}>
+                        <label for="game_{{ $game->id }}" class="form-check-label">{{ $game->name }}</label>
+                    </div>
+                @endforeach
+                @error('game_ids')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
 
             <button type="submit" class="btn btn-dark mt-3">Изменить</button>
             <a href="{{route('place.index')}}" class="btn btn-dark mt-3">Назад</a>

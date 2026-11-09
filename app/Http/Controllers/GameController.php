@@ -56,7 +56,6 @@ class GameController
         ]);
 
         $game->update($data);
-
         return redirect()->route('game.show', $game->id);
     }
 

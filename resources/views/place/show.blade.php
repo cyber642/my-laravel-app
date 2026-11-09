@@ -4,6 +4,14 @@
         <div>{{$place->number}}. {{$place->zone}}</div>
         <div>{{$place->cpu}}/{{$place->gpu}}/{{$place->ram_gb}}</div>
         <div>{{$place->status}}</div>
+        <div>
+            Игры:
+            @forelse($place->games as $game)
+                <span class="badge bg-secondary">{{ $game->name }}</span>
+            @empty
+                <span class="badge text-bg-danger">Нет игр</span>
+            @endforelse
+        </div>
     </div>
     <div>
         <a href="{{route('place.index')}}" class="btn btn-dark">Назад</a>

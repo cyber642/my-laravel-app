@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\GamePlace;
 use App\Models\Place;
 use App\Models\Tariff;
 use App\Models\User;
@@ -29,7 +30,6 @@ class BookingController
     public function store()
     {
         Booking::create($this->validatedData());
-
         return redirect()->route('booking.index');
     }
 
@@ -51,7 +51,7 @@ class BookingController
     {
         $booking->update($this->validatedData($booking));
 
-        return route('booking.show', $booking->id);
+        return redirect()->route('booking.show', $booking->id);
     }
 
     public function destroy(Booking $booking)

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Game;
 use App\Models\Place;
 use Illuminate\Validation\Rule;
 
@@ -15,7 +16,8 @@ class PlaceController
 
     public function create()
     {
-        return view('place.create');
+        $games = Game::all();
+        return view('place.create', compact('games'));
     }
 
     public function store()
@@ -28,7 +30,12 @@ class PlaceController
            'ram_gb' => ['nullable', 'integer', 'min:1', 'max:32767'],
            'status' => ['sometimes', 'in:available,occupied,maintenance'],
         ]);
-        Place::create($data);
+        $place = Place::create($data);
+
+        if (request('game_ids')) {
+            $place->games()->attach(request('game_ids'));
+        }
+
         return redirect()->route('place.index');
     }
 
@@ -37,7 +44,8 @@ class PlaceController
     }
 
     public function edit(Place $place){
-        return view('place.edit', compact('place'));
+        $games = Game::all();
+        return view('place.edit', compact('place', 'games'));
     }
 
     public function update(Place $place){
@@ -55,6 +63,14 @@ class PlaceController
             'status' => ['required', 'in:available,occupied,maintenance'],
         ]);
         $place->update($data);
+
+        // синхронизация игр при добавлении
+        if (request('game_ids')) {
+            $place->games()->sync(request('game_ids'));
+        } else {
+            $place->games()->detach();
+        }
+
         return redirect()->route('place.show', $place->id);
     }
 

@@ -7,7 +7,26 @@
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
 
+
+
+section.section-full {
+    width: 100%;
+}
+
+// стили навбара
+.navbar {
+    font-size: 20px;
+    font-weight: lighter;
+}
+
+.navbar-brand {
+    font-size: 20px;
+}
+
+// стиль body
 body {
+    color: white;
+
     background: linear-gradient(
         180deg,
         #0D1223 0%,
@@ -17,6 +36,31 @@ body {
     min-height: 100vh;
 }
 
-section.section-full {
-    width: 100%;
+
+// стили формы
+.form-control::placeholder {
+    color: white;
+    opacity: 0.8;
 }
+.form-control{
+    color: white;
+    opacity: 0.8;
+}
+// стили при фокусе
+.form-control:focus {
+    color: white;
+    opacity: 0.8;
+}
+.form-select {
+    color: white;
+    background-color: transparent;
+    opacity: 0.8;
+}
+
+.form-select option {
+    color: white;
+    background-color: #1A1F3A;
+}
+
+
+
