@@ -62,7 +62,7 @@ Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.ed
 Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.delete');
 
-
+Route::livewire('/users', 'pages::user.index');
 
 Route::get('/main', [MainController::class, 'index'])->name('main.index');
 
