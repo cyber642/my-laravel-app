@@ -54,15 +54,18 @@ Route::get('/games/{game}/edit', [GameController::class, 'edit'])->name('game.ed
 Route::put('/games/{game}', [GameController::class, 'update'])->name('game.update');
 Route::delete('/games/{game}', [GameController::class, 'destroy'])->name('game.delete');
 
-Route::get('/users', [UserController::class, 'index'])->name('user.index');
-Route::get('/users/create', [UserController::class, 'create'])->name('user.create');
-Route::post('/users', [UserController::class, 'store'])->name('user.store');
-Route::get('/users/{user}', [UserController::class, 'show'])->name('user.show');
-Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
-Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
-Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.delete');
+//Route::get('/users', [UserController::class, 'index'])->name('user.index');
+//Route::get('/users/create', [UserController::class, 'create'])->name('user.create');
+//Route::post('/users', [UserController::class, 'store'])->name('user.store');
+//Route::get('/users/{user}', [UserController::class, 'show'])->name('user.show');
+//Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+//Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
+//Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.delete');
 
+Route::livewire('users', 'pages::user.index')->name('user.index');
+Route::livewire('users/create', 'pages::user.create')->name('user.create');
+Route::livewire('users/{user}', 'pages::user.show')->name('user.show');
+Route::livewire('users/{user}/edit', 'pages::user.edit')->name('user.edit');
 
-
-Route::get('/main', [MainController::class, 'index'])->name('main.index');
+Route::livewire('/main', 'pages::main')->name('main.index');
 

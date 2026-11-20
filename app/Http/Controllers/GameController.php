@@ -61,6 +61,7 @@ class GameController
 
     public function destroy(Game $game)
     {
+        $game->places()->detach();
         $game->delete();
 
         return redirect()->route('game.index');

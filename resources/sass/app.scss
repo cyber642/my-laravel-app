@@ -4,23 +4,9 @@
 // Variables
 @import 'variables';
 
-// Bootstrap
-@import 'bootstrap/scss/bootstrap';
-
-
 
 section.section-full {
     width: 100%;
-}
-
-// стили навбара
-.navbar {
-    font-size: 20px;
-    font-weight: lighter;
-}
-
-.navbar-brand {
-    font-size: 20px;
 }
 
 // стиль body
@@ -61,6 +47,3 @@ body {
     color: white;
     background-color: #1A1F3A;
 }
-
-
-

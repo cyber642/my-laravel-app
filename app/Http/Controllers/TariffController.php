@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Tariff;
 
-class TariffController
+class \TariffController
 {
     public function index()
     {
