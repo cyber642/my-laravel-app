@@ -1,1 +1,13 @@
-@import 'bootstrap/dist/css/bootstrap.min.css';
+/* Tailwind CSS v4 */
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+/* Отключаем preflight (сброс normalize/reset) от Tailwind,
+   чтобы не сломать Bootstrap, который подключается через SCSS */
+@layer base {
+    *, ::before, ::after {
+        margin: revert;
+        padding: revert;
+        box-sizing: border-box;
+    }
+}
