@@ -62,8 +62,6 @@ class UserForm extends Form
             'password' => Hash::make($this->password),
             'phone' => $this->phone,
         ]);
-
-        $this->reset();
     }
 
 }

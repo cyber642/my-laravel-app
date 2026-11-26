@@ -14,7 +14,7 @@ class Game extends Model
 
     public function places()
     {
-        return $this->belongsToMany(Place::class, 'game_places', 'place_id', 'game_id');
+        return $this->belongsToMany(Place::class, 'game_places', 'game_id', 'place_id');
     }
 
 }

@@ -1,13 +1,23 @@
 <?php
 
+use App\Models\Game;
 use Livewire\Component;
 
-new class extends Component
-{
-    //
+new class extends Component {
+    public $games = [];
+
+    public function mount()
+    {
+        $this->games = Game::all();
+    }
 };
 ?>
 
 <div>
-    {{-- The best way to take care of the future is to take care of the present moment. - Thich Nhat Hanh --}}
+    <div class="mt-3 ml-3">
+        <div><a href="{{ route('game.create') }}" class="btn btn-dark">Создать игру</a></div>
+        @foreach($games as $game)
+            <div><a href="{{ route('game.show', $game->id) }}">{{ $game->name }}. {{ $game->genre }}</a></div>
+        @endforeach
+    </div>
 </div>
