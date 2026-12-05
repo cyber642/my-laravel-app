@@ -39,8 +39,15 @@
                 @csrf
                 <button type="submit" class="text-white/80 hover:text-white text-sm">Выйти</button>
             </form>
+
         </div>
     @endauth
+    @guest
+        <a href="{{ route('login') }}"
+           class="ml-auto self-center text-white/80 hover:text-white text-sm">
+            Войти
+        </a>
+    @endguest
 </nav>
 
 {{$slot}}
