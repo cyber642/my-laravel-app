@@ -11,27 +11,37 @@
     @livewireStyles
 </head>
 <body>
-<span style="display:none">LAYOUT_MAIN</span>
 <nav class="flex justify-content-start px-6 py-3" style="background: rgba(13, 18, 35, 0.85);">
     <a class="flex items-center gap-2" href="{{ route('main.index') }}">
         <img src="{{ asset('images/logos/cyber-club-navbar.svg') }}" alt="Logo" width="35" height="35">
         <span class="text-xl font-light text-white">Главная</span>
     </a>
 
-    <ul class="flex flex-wrap items-center gap-6 pl-6">
-        <li><a href="{{route('place.index')}}" class="text-xl font-light text-white/80 hover:text-white">Места</a></li>
-        <li><a href="{{route('user.index')}}" class="text-xl font-light text-white/80 hover:text-white">Пользователи</a>
-        </li>
-        <li><a href="{{route('tariff.index')}}" class="text-xl font-light text-white/80 hover:text-white">Тарифы</a>
-        </li>
-        <li><a href="{{route('game.index')}}" class="text-xl font-light text-white/80 hover:text-white">Игры</a></li>
-        <li><a href="{{route('booking.index')}}"
-               class="text-xl font-light text-white/80 hover:text-white">Бронирование</a></li>
-        {{-- Пока оставлю тут, потом переместить под отдельный функционал админа --}}
-{{--        <li><a href="{{route('placeBlock.index')}}"--}}
-{{--               class="text-xl font-light text-white/80 hover:text-white no-underline">Блокировки</a></li>--}}
-    </ul>
+    @auth
+        <ul class="flex flex-wrap items-center gap-6 pl-6">
+            @if(auth()->user()->hasAnyRole(['admin', 'manager']))
+                <li><a href="{{ route('dashboard') }}" class="text-xl font-light text-white/80 hover:text-white">Дашборд</a></li>
+                <li><a href="{{ route('place.index') }}" class="text-xl font-light text-white/80 hover:text-white">Места</a></li>
+                <li><a href="{{ route('game.index') }}" class="text-xl font-light text-white/80 hover:text-white">Игры</a></li>
+                <li><a href="{{ route('tariff.index') }}" class="text-xl font-light text-white/80 hover:text-white">Тарифы</a></li>
+                <li><a href="{{ route('booking.index') }}" class="text-xl font-light text-white/80 hover:text-white">Бронирования</a></li>
+                <li><a href="{{ route('user.index') }}" class="text-xl font-light text-white/80 hover:text-white">Пользователи</a></li>
+            @else
+                <li><a href="{{ route('tariff.index') }}" class="text-xl font-light text-white/80 hover:text-white">Тарифы</a></li>
+                <li><a href="{{ route('booking.index') }}" class="text-xl font-light text-white/80 hover:text-white">Бронирование</a></li>
+            @endif
+        </ul>
+
+        <div class="flex items-center gap-4 ml-auto">
+            <span class="text-white/60 text-sm">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="text-white/80 hover:text-white text-sm">Выйти</button>
+            </form>
+        </div>
+    @endauth
 </nav>
+
 {{$slot}}
 
 @livewireScripts

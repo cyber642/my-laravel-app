@@ -4,7 +4,7 @@ use App\Livewire\Forms\UserForm;
 use App\Models\User;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public UserForm $form;
 
     public function save()

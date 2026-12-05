@@ -3,7 +3,7 @@
 use App\Livewire\Forms\TariffForm;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public TariffForm $form;
 
     public function save()

@@ -7,7 +7,7 @@ use App\Models\Tariff;
 use App\Models\User;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public Booking $booking;
     public BookingForm $form;
     public $users = [];
