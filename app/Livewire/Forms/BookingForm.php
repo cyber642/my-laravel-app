@@ -21,15 +21,23 @@ class BookingForm extends Form
             'user_id' => ['required', 'integer', 'exists:users,id'],
             'place_id' => ['required', 'integer', 'exists:places,id'],
             'tariff_id' => ['required', 'integer', 'exists:tariffs,id'],
-            'starts_at' => ['required', 'date'],
+            'starts_at' => ['required', 'date', 'after_or_equal:now'],
             'ends_at' => ['required', 'date', 'after:starts_at'],
             'status' => ['required', 'in:confirmed,completed,cancelled'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'starts_at.after_or_equal' => 'Начало бронирования не может быть раньше текущей даты и времени.',
         ];
     }
 
     public function store()
     {
         $this->validate();
+
 
         Booking::create([
             'user_id' => $this->user_id,
@@ -47,6 +55,7 @@ class BookingForm extends Form
     {
         $this->validate();
 
+
         $this->booking->update([
             'user_id' => $this->user_id,
             'place_id' => $this->place_id,
@@ -56,4 +65,6 @@ class BookingForm extends Form
             'status' => $this->status,
         ]);
     }
+
+
 }

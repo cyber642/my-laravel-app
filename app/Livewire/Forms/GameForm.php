@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -32,12 +33,14 @@ class GameForm extends Form
     {
         $this->validate();
 
-        $game = Game::create([
-            'name' => $this->name,
-            'genre' => $this->genre,
-            'description' => $this->description,
-        ]);
-        $game->places()->sync($this->places);
+        DB::transaction(function () {
+            $game = Game::create([
+                'name' => $this->name,
+                'genre' => $this->genre,
+                'description' => $this->description,
+            ]);
+            $game->places()->sync($this->places);
+        });
         $this->reset();
     }
 
@@ -45,11 +48,14 @@ class GameForm extends Form
     {
         $this->validate();
 
-        $this->game->update([
-            'name' => $this->name,
-            'genre' => $this->genre,
-            'description' => $this->description,
-        ]);
-        $this->game->places()->sync($this->places);
+        DB::transaction(function () {
+            $this->game->update([
+                'name' => $this->name,
+                'genre' => $this->genre,
+                'description' => $this->description,
+            ]);
+            $this->game->places()->sync($this->places);
+        });
+
     }
 }
