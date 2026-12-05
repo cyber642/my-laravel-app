@@ -15,6 +15,21 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('place.index')" :active="request()->routeIs('place.*')">
+                        Места
+                    </x-nav-link>
+                    <x-nav-link :href="route('game.index')" :active="request()->routeIs('game.*')">
+                        Игры
+                    </x-nav-link>
+                    <x-nav-link :href="route('tariff.index')" :active="request()->routeIs('tariff.*')">
+                        Тарифы
+                    </x-nav-link>
+                    <x-nav-link :href="route('booking.index')" :active="request()->routeIs('booking.*')">
+                        Бронирования
+                    </x-nav-link>
+                    <x-nav-link :href="route('user.index')" :active="request()->routeIs('user.*')">
+                        Пользователи
+                    </x-nav-link>
                 </div>
             </div>
 

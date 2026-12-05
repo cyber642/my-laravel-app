@@ -5,7 +5,7 @@ use App\Models\Game;
 use App\Models\Place;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public Place $place;
     public PlaceForm $form;
     public $games = [];

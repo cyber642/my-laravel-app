@@ -5,7 +5,7 @@ use App\Models\Place;
 use App\Models\PlaceBlock;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public PlaceBlockForm $form;
     public PlaceBlock $placeBlock;
     public $places = [];

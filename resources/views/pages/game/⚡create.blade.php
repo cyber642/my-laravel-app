@@ -4,7 +4,7 @@ use App\Livewire\Forms\GameForm;
 use App\Models\Place;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public GameForm $form;
 
     public function save()

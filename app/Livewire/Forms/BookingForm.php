@@ -29,6 +29,13 @@ class BookingForm extends Form
         ];
     }
 
+    public function messages()
+    {
+        return [
+            'starts_at.after_or_equal' => 'Начало бронирования не может быть раньше текущей даты и времени.',
+        ];
+    }
+
     public function checkOverlap()
     {
         if($this->status === 'cancelled') {

@@ -3,7 +3,7 @@
 use App\Models\Place;
 use Livewire\Component;
 
-new class extends Component {
+new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     public $places = [];
 
     public function mount()
