@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Forms;
 
+use App\Models\Place;
+use App\Models\PlaceBlock;
 use Livewire\Form;
 use App\Models\Booking;
 
@@ -27,9 +29,50 @@ class BookingForm extends Form
         ];
     }
 
+    public function checkOverlap()
+    {
+        if($this->status === 'cancelled') {
+            return true;
+        }
+
+        $bookings = Booking::where('place_id', $this->place_id)
+            ->where('status', '!=', 'cancelled')
+            ->where('starts_at', '<', $this->ends_at)
+            ->where('ends_at', '>', $this->starts_at);
+
+        if ($this->booking) {
+            $bookings->where('id', '!=', $this->booking->id);
+        }
+
+        if($bookings->exists()){
+            $this->addError('place_id', 'Место заблокировано на выбранное время.');
+
+            return false;
+        }
+
+        $blocks = PlaceBlock::where('place_id', $this->place_id)
+            ->where('start_at', '<', $this->ends_at)
+            ->where('end_at', '>', $this->starts_at);
+
+        if ($blocks->exists()) {
+            $this->addError('place_id', 'Место заблокировано на выбранное время.');
+
+            return false;
+        }
+
+        return true;
+    }
+
     public function store()
     {
-        $this->validate();
+        $rules = $this->rules();
+        $rules['starts_at'] = ['required', 'date', 'after_or_equal:now'];
+
+        $this->validate($rules);
+
+        if (!$this->checkOverlap()){
+            return false;
+        }
 
         Booking::create([
             'user_id' => $this->user_id,
@@ -41,11 +84,16 @@ class BookingForm extends Form
         ]);
 
         $this->reset();
+        return true;
     }
 
     public function update()
     {
         $this->validate();
+
+        if (!$this->checkOverlap()){
+            return false;
+        }
 
         $this->booking->update([
             'user_id' => $this->user_id,
@@ -55,5 +103,7 @@ class BookingForm extends Form
             'ends_at' => $this->ends_at,
             'status' => $this->status,
         ]);
+
+        return true;
     }
 }

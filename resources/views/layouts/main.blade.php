@@ -22,6 +22,9 @@
             <li><a href="{{route('tariff.index')}}" class="text-xl font-light text-white/70 hover:text-white no-underline">Тарифы</a></li>
             <li><a href="{{route('game.index')}}" class="text-xl font-light text-white/70 hover:text-white no-underline">Игры</a></li>
             <li><a href="{{route('booking.index')}}" class="text-xl font-light text-white/70 hover:text-white no-underline">Бронирование</a></li>
+            {{-- Пока оставлю тут, потом переместить под отдельный функционал админа --}}
+            <li><a href="{{route('placeBlock.index')}}" class="text-xl font-light text-white/70 hover:text-white no-underline">Блокировки</a></li>
+
         </ul>
     </nav>
 

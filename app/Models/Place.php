@@ -23,4 +23,8 @@ class Place extends Model
         return $this->belongsToMany(Game::class, 'game_places', 'place_id', 'game_id');
     }
 
+    public function blocks(){
+        return $this->hasMany(PlaceBlock::class, 'place_id', 'id');
+    }
+
 }

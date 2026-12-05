@@ -81,5 +81,12 @@ Route::livewire('users/create', 'pages::user.create')->name('user.create');
 Route::livewire('users/{user}', 'pages::user.show')->name('user.show');
 Route::livewire('users/{user}/edit', 'pages::user.edit')->name('user.edit');
 
+
+Route::livewire('placeBlocks', 'pages::place-block.index')->name('placeBlock.index');
+Route::livewire('placeBlocks/create', 'pages::place-block.create')->name('placeBlock.create');
+Route::livewire('placeBlocks/{placeBlock}', 'pages::place-block.show')->name('placeBlock.show');
+Route::livewire('placeBlocks/{placeBlock}/edit', 'pages::place-block.edit')->name('placeBlock.edit');
+
+
 Route::livewire('/', 'pages::main')->name('main.index');
 
