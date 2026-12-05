@@ -33,7 +33,10 @@ new class extends Component {
 
     public function update()
     {
-        $this->form->update();
+        if(!$this->form->update()){
+            return;
+        }
+
         return redirect()->route('booking.show', $this->booking->id);
     }
 };
