@@ -1,0 +1,65 @@
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00FFC8"/>
+      <stop offset="100%" style="stop-color:#4A6CF7"/>
+    </linearGradient>
+    
+    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF3C7E"/>
+      <stop offset="100%" style="stop-color:#FF6B9D"/>
+    </linearGradient>
+    
+    <filter id="neonGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Круглая подложка (на всякий случай, если фон сайта совпадает) -->
+  <circle cx="32" cy="32" r="31" fill="#0D1223" opacity="0.3"/>
+
+  <!-- Внешнее кольцо -->
+  <circle cx="32" cy="32" r="30" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" filter="url(#neonGlow)" opacity="0.9"/>
+  
+  <!-- Тихое внутреннее кольцо -->
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#2B3355" stroke-width="1" opacity="0.5"/>
+
+  <!-- Секторные линии для техно-эффекта -->
+  <g stroke="#4A6CF7" stroke-width="0.5" opacity="0.3">
+    <line x1="32" y1="2" x2="32" y2="15"/>
+    <line x1="32" y1="49" x2="32" y2="62"/>
+    <line x1="2" y1="32" x2="15" y2="32"/>
+    <line x1="49" y1="32" x2="62" y2="32"/>
+  </g>
+
+  <!-- Буква C -->
+  <text x="32" y="43" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="36" font-weight="900" fill="none" stroke="#00FFC8" stroke-width="2" filter="url(#neonGlow)">
+    C
+  </text>
+
+  <!-- Молния -->
+  <g filter="url(#strongGlow)">
+    <polygon points="44,22 36,34 44,34 30,52 34,38 26,38" fill="url(#boltGrad)" opacity="0.9"/>
+  </g>
+
+  <!-- Маленькие пиксельные точки по краям -->
+  <g fill="#00FFC8" opacity="0.5">
+    <circle cx="10" cy="10" r="1.5"/>
+    <circle cx="54" cy="54" r="1.5"/>
+    <circle cx="54" cy="10" r="1"/>
+    <circle cx="10" cy="54" r="1"/>
+  </g>
+</svg>

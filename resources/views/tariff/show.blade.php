@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
         <div>{{$tariff->name}}</div>
         <div>{{$tariff->description}}</div>

@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('cpu', 100)->nullable(); // config
             $table->string('gpu', 100)->nullable();
             $table->smallInteger('ram_gb')->nullable();
-            $table->integer('price_per_hour'); // цена в час конкретного места
             $table->string('status', 20)->default('available'); // available | occupied | maintenance (статус места: доступно | занято | на обслуживании)
             $table->timestamps();
         });

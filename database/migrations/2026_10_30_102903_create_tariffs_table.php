@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('zone', 50)->nullable();
             $table->integer('price');
+            $table->string('status')->default('available');
             $table->timestamps();
         });
     }

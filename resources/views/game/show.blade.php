@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
         <div>{{ $game->name }}. {{ $game->genre }}</div>
         <div>{{ $game->description }}</div>

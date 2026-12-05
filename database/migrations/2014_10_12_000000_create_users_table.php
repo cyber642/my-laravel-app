@@ -22,6 +22,8 @@ return new class extends Migration
             $table->string('role', 20)->default('user');
             $table->rememberToken();
             $table->timestamps();
+
+
         });
     }
 

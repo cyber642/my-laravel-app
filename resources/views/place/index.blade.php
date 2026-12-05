@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('content')
+@section('index')
     <div>
         <div><a href="{{route('place.create')}}" class="btn btn-dark">Создать место</a></div>
         @foreach($places as $place)

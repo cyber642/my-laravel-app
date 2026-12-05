@@ -11,8 +11,10 @@ class Tariff extends Model
     use HasFactory;
 
     protected $guarded = false;
-
     protected $table = 'tariffs';
 
+    public function bookings(){
+        return $this->hasMany(Booking::class, 'tariff_id', 'id');
+    }
 
 }

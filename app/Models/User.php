@@ -13,12 +13,11 @@ class User extends Authenticatable
 
     protected $table = 'users';
     protected $guarded = false;
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'phone',
-    ];
 
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class, 'user_id', 'id');
+    }
 
 }
