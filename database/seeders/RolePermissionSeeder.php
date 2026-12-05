@@ -53,8 +53,16 @@ class RolePermissionSeeder extends Seeder
             'name' => 'admin',
             'email' => 'admin@example.ru',
             'password' => Hash::make('password'),
-
         ]);
         $user->assignRole('admin');
+
+        $clientUser = User::create([
+            'name' => 'client',
+            'email' => 'client@example.ru',
+            'password' => Hash::make('password'),
+        ]);
+        $clientUser->assignRole('client');
+
+
     }
 }
