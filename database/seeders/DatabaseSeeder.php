@@ -22,7 +22,6 @@ class DatabaseSeeder extends Seeder
              PlaceBlockSeeder::class,
              UserSeeder::class,
              BookindSeeder::class,
-             //сюда допиши сидеры
          ]);
     }
 }

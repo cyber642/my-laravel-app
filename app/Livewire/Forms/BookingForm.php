@@ -6,6 +6,7 @@ use App\Models\Place;
 use App\Models\PlaceBlock;
 use Livewire\Form;
 use App\Models\Booking;
+use Illuminate\Support\Carbon;
 
 class BookingForm extends Form
 {
@@ -42,10 +43,13 @@ class BookingForm extends Form
             return true;
         }
 
+        $start = Carbon::parse($this->starts_at)->subMinutes(10);
+        $end = Carbon::parse($this->ends_at)->addMinutes(10);
+
         $bookings = Booking::where('place_id', $this->place_id)
             ->where('status', '!=', 'cancelled')
-            ->where('starts_at', '<', $this->ends_at)
-            ->where('ends_at', '>', $this->starts_at);
+            ->where('starts_at', '<', $end)
+            ->where('ends_at', '>', $start);
 
         if ($this->booking) {
             $bookings->where('id', '!=', $this->booking->id);
