@@ -32,17 +32,18 @@ class RolePermissionSeeder extends Seeder
         Permission::create(['name' =>'view bookings']);
         Permission::create(['name' =>'manage users']);
         Permission::create(['name' =>'view users']);
-        Permission::create(['name' =>'manage roles']);
-        Permission::create(['name' =>'view roles']);
+        Permission::create(['name' =>'manage placeBlocks']);
+        Permission::create(['name' =>'view placeBlocks']);
 
 
         // назначение прав ролям
         $admin->givePermissionTo([
-            'manage games', 'manage places', 'manage tariffs', 'manage bookings', 'manage users', 'manage roles', 'view bookings',
-            'view games', 'view places', 'view tariffs', 'view users', 'view roles',
+            'manage games', 'manage places', 'manage tariffs', 'manage bookings', 'manage users', 'view bookings',
+            'view games', 'view places', 'view tariffs', 'view users', 'view placeBlocks', 'manage placeBlocks',
         ]);
         $manager->givePermissionTo([
-
+            'view users', 'view games', 'manage games', 'view places', 'view tariffs', 'view bookings', 'manage bookings',
+            'view placeBlocks',
         ]);
 
         $client->givePermissionTo([

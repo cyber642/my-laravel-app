@@ -32,103 +32,36 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
 };
 ?>
 
-<div>
-    <div class="mx-auto font-bold text-4xl text-center">
-        <h1>Изменение места</h1>
-    </div>
-
-    <div class="border rounded p-6 max-w-md mx-auto mt-4">
-        <form wire:submit="update">
-            <div class="mb-4">
-                <label for="number" class="block">Номер места</label>
-                <input type="number" wire:model="form.number"
-                       class="form-control @error('form.number') is-invalid @enderror"
-                       id="number" min="1"
-                       value="{{ old('number', $place->number) }}">
-                @error('form.number')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-4">
-                <label for="zone" class="block">Зона</label>
-                <select wire:model="form.zone"
-                        class="form-select @error('form.zone') is-invalid @enderror"
-                        id="zone">
-                    <option value="main">Main</option>
-                    <option value="vip">Vip</option>
-                </select>
-                @error('form.zone')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-4">
-                <label for="cpu" class="block">Модель процессора</label>
-                <input type="text" wire:model="form.cpu"
-                       class="form-control @error('form.cpu') is-invalid @enderror"
-                       id="cpu"
-                       value="{{ old('cpu', $place->cpu) }}">
-                @error('form.cpu')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-4">
-                <label for="gpu" class="block">Модель видеокарты</label>
-                <input type="text" wire:model="form.gpu"
-                       class="form-control @error('form.gpu') is-invalid @enderror"
-                       id="gpu"
-                       value="{{ old('gpu', $place->gpu) }}">
-                @error('form.gpu')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-4">
-                <label for="ram_gb" class="block">Количество ОЗУ</label>
-                <input type="number" wire:model="form.ram_gb"
-                       class="form-control @error('form.ram_gb') is-invalid @enderror"
-                       id="ram_gb" min="1"
-                       value="{{ old('ram_gb', $place->ram_gb) }}">
-                @error('form.ram_gb')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-4">
-                <label for="status" class="block">Статус</label>
-                <select wire:model="form.status"
-                        class="form-select @error('form.status') is-invalid @enderror"
-                        id="status">
-                    <option value="available">Доступно</option>
-                    <option value="occupied">Занято</option>
-                    <option value="maintenance">На обслуживании</option>
-                </select>
-                @error('form.status')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-4">
-                <label class="block">Игры на этом месте</label>
-                @foreach($games as $game)
-                    <div class="form-check">
-                        <input type="checkbox" wire:model="form.game_ids"
-                               value="{{ $game->id }}"
-                               class="form-check-input @error('form.game_ids') is-invalid @enderror"
-                               id="game_{{ $game->id }}">
-                        <label class="form-check-label"
-                               for="game_{{ $game->id }}">{{ $game->name }}</label>
-                    </div>
-                @endforeach
-                @error('form.game_ids')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <button type="submit" class="btn btn-dark mt-3">Изменить</button>
-            <a href="{{ route('place.index') }}" class="btn btn-dark mt-3">Назад</a>
-        </form>
-    </div>
-</div>
+<x-admin.form title="Редактирование места" section="Места"
+              :back="route('place.index')" action="update">
+    <x-admin.field name="number" label="Номер места" type="number" min="1" />
+    <x-admin.field name="zone" label="Зал" type="select">
+        <option value="main">Основной зал</option>
+        <option value="vip">VIP-зал</option>
+    </x-admin.field>
+    <x-admin.field name="cpu" label="Процессор" />
+    <x-admin.field name="gpu" label="Видеокарта" />
+    <x-admin.field name="ram_gb" label="Оперативная память (ГБ)" type="number" min="1" />
+    <x-admin.field name="status" label="Статус" type="select">
+        <option value="available">Доступно</option>
+        <option value="occupied">Занято</option>
+        <option value="maintenance">На обслуживании</option>
+    </x-admin.field>
+    <fieldset class="sm:col-span-2">
+        <legend class="mb-3 text-sm font-medium">Игры на компьютере</legend>
+        <div class="grid max-h-64 gap-2 overflow-y-auto sm:grid-cols-2">
+            @forelse($games as $game)
+                <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-slate-50 p-3 text-sm hover:bg-teal-50">
+                    <input type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+                           wire:model="form.game_ids" value="{{ $game->id }}">
+                    {{ $game->name }}
+                </label>
+            @empty
+                <p class="text-sm text-slate-500">Список пуст.</p>
+            @endforelse
+        </div>
+        @error('form.game_ids')
+            <p class="mt-1 text-sm text-rose-700">{{ $message }}</p>
+        @enderror
+    </fieldset>
+</x-admin.form>

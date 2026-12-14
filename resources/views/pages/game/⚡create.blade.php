@@ -15,45 +15,26 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
 };
 ?>
 
-<div>
-    <div class="mx-auto font-bold text-4xl text-center"><h1>Создание игры</h1></div>
-    <div class="border rounded p-6 max-w-md mx-auto mt-4">
-        <form wire:submit="save">
-            <div class="mb-4">
-                <label for="name" class="block">Название</label>
-                <input type="text" wire:model="form.name" class="form-control @error('form.name') is-invalid @enderror" id="name"
-                       placeholder="Название игры">
-                @error('form.name')
-                <div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
-            <div class="mb-4">
-                <label for="genre" class="block">Жанр</label>
-                <input type="text" wire:model="form.genre" class="form-control @error('form.genre') is-invalid @enderror"
-                       id="genre"
-                       placeholder="Жанр">
-                @error('form.genre')
-                <div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
-            <div class="mb-4">
-                <label for="description" class="block">Описание</label>
-                <textarea wire:model="form.description" class="form-control @error('form.description') is-invalid @enderror"
-                          id="description" rows="4" placeholder="Описание"></textarea>
-                @error('form.description')
-                <div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
-            <div class="mb-4">
-                <label class="block">Места проведения</label>
-                @foreach(Place::all() as $place)
-                    <div class="form-check">
-                        <input type="checkbox" wire:model="form.places" value="{{ $place->id }}" class="form-check-input" id="place_{{ $place->id }}">
-                        <label class="form-check-label" for="place_{{ $place->id }}">Место №{{ $place->number }} ({{ $place->zone }})</label>
-                    </div>
-                @endforeach
-                @error('form.places')
-                <div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
-            <button type="submit" class="btn btn-dark mt-3">Создать</button>
-            <a href="{{ route('game.index') }}" class="btn btn-dark mt-3">Назад</a>
-        </form>
-    </div>
-</div>
+<x-admin.form title="Создание игры" section="Игры"
+              :back="route('game.index')" action="save">
+    <x-admin.field name="name" label="Название игры" />
+    <x-admin.field name="genre" label="Жанр" />
+    <x-admin.field name="description" label="Описание" type="textarea" :wide="true" />
+    <fieldset class="sm:col-span-2">
+        <legend class="mb-3 text-sm font-medium">Компьютеры с этой игрой</legend>
+        <div class="grid max-h-64 gap-2 overflow-y-auto sm:grid-cols-2">
+            @forelse(\App\Models\Place::orderBy('number')->get() as $place)
+                <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-slate-50 p-3 text-sm hover:bg-teal-50">
+                    <input type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+                           wire:model="form.places" value="{{ $place->id }}">
+                    ПК №{{ $place->number }} · {{ $place->zone === 'vip' ? 'VIP' : 'Основной зал' }}
+                </label>
+            @empty
+                <p class="text-sm text-slate-500">Список пуст.</p>
+            @endforelse
+        </div>
+        @error('form.places')
+            <p class="mt-1 text-sm text-rose-700">{{ $message }}</p>
+        @enderror
+    </fieldset>
+</x-admin.form>
