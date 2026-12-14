@@ -35,6 +35,10 @@
 
         <div class="flex items-center gap-4 ml-auto">
             <span class="text-white/60 text-sm">{{ auth()->user()->name }}</span>
+            <a href="{{ route('userProfile') }}"
+               class="text-white/80 hover:text-white text-sm">
+                Личный кабинет
+            </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="text-white/80 hover:text-white text-sm">Выйти</button>

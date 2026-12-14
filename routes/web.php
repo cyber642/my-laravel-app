@@ -13,6 +13,8 @@ Route::middleware(['auth', 'role:admin|manager'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+
+
     Route::livewire('placeBlocks', 'pages::place-block.index')->name('placeBlock.index');
     Route::livewire('placeBlocks/create', 'pages::place-block.create')->name('placeBlock.create');
     Route::livewire('placeBlocks/{placeBlock}', 'pages::place-block.show')->name('placeBlock.show');
@@ -45,6 +47,7 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('bookings/create', 'pages::booking.create')->name('booking.create');
     Route::livewire('bookings/{booking}', 'pages::booking.show')->name('booking.show');
     Route::livewire('bookings/{booking}/edit', 'pages::booking.edit')->name('booking.edit');
+    Route::livewire('userProfile', 'pages::user.profile')->name('userProfile');
 });
 
 require __DIR__.'/auth.php';
