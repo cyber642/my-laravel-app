@@ -18,7 +18,14 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     <div>
         <div>{{ $place->number }}. {{ $place->zone }}</div>
         <div>{{ $place->cpu }}/{{ $place->gpu }}/{{ $place->ram_gb }}</div>
-        <div>{{ $place->status }}</div>
+        <div>
+            Статус:
+            {{ [
+                'available' => 'Доступно',
+                'occupied' => 'Занято',
+                'maintenance' => 'На обслуживании',
+            ][$place->currentStatus()] }}
+        </div>
         <div>
             Игры:
             @forelse($place->games as $game)

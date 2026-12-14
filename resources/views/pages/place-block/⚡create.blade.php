@@ -12,9 +12,7 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
 
     public function save()
     {
-        if (!$this->form->store()) {
-            return;
-        }
+        $this->form->store();
         return redirect()->route('placeBlock.index');
     }
 

@@ -4,6 +4,8 @@ namespace App\Livewire\Forms;
 
 use Livewire\Form;
 use App\Models\Place;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PlaceForm extends Form
 {
@@ -35,20 +37,47 @@ class PlaceForm extends Form
         ];
     }
 
+    private function checkStatusChange(Place $place)
+    {
+        if ($this->status !== 'maintenance') {
+            return;
+        }
+
+        if ($place->currentStatus() === 'occupied') {
+            throw ValidationException::withMessages([
+                'form.status' => 'Нельзя перевести занятое место на обслуживание.',
+            ]);
+        }
+
+        $hasBookings = $place->bookings()
+            ->where('status', 'confirmed')
+            ->where('starts_at', '>', now())
+            ->exists();
+
+        if ($hasBookings) {
+            throw ValidationException::withMessages([
+                'form.status' => 'У места есть будущие бронирования. Сначала отмените или перенесите их.',
+            ]);
+        }
+    }
+
     public function store()
     {
         $this->validate();
 
-        $place = Place::create([
-            'number' => $this->number,
-            'zone' => $this->zone,
-            'cpu' => $this->cpu,
-            'gpu' => $this->gpu,
-            'ram_gb' => $this->ram_gb,
-            'status' => $this->status,
-        ]);
+        DB::transaction(function () {
 
-        $place->games()->sync($this->game_ids);
+            $place = Place::create([
+                'number' => $this->number,
+                'zone' => $this->zone,
+                'cpu' => $this->cpu,
+                'gpu' => $this->gpu,
+                'ram_gb' => $this->ram_gb,
+                'status' => $this->status,
+            ]);
+
+            $place->games()->sync($this->game_ids);
+        });
 
         $this->reset();
     }
@@ -57,15 +86,22 @@ class PlaceForm extends Form
     {
         $this->validate();
 
-        $this->place->update([
-            'number' => $this->number,
-            'zone' => $this->zone,
-            'cpu' => $this->cpu,
-            'gpu' => $this->gpu,
-            'ram_gb' => $this->ram_gb,
-            'status' => $this->status,
-        ]);
+        DB::transaction(function () {
 
-        $this->place->games()->sync($this->game_ids);
+            $place = Place::lockForUpdate()->findOrFail($this->place->id);
+
+            $this->checkStatusChange($place);
+
+            $place->update([
+                'number' => $this->number,
+                'zone' => $this->zone,
+                'cpu' => $this->cpu,
+                'gpu' => $this->gpu,
+                'ram_gb' => $this->ram_gb,
+                'status' => $this->status,
+            ]);
+
+            $place->games()->sync($this->game_ids);
+        });
     }
 }

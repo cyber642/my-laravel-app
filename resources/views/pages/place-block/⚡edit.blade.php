@@ -24,9 +24,7 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
 
     public function update()
     {
-        if (!$this->form->update()){
-            return;
-        }
+        $this->form->update();
 
         return redirect()->route('placeBlock.show', $this->placeBlock->id);
     }
