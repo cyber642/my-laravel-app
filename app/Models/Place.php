@@ -11,7 +11,15 @@ class Place extends Model
     use HasFactory;
 
     protected $table = 'places';
-    protected $guarded = false;
+    public const CLEANING_MINUTES = 10;
+    protected $fillable = [
+        'number',
+        'zone',
+        'cpu',
+        'gpu',
+        'ram_gb',
+        'status',
+    ];
 
     public function bookings()
     {
@@ -25,6 +33,36 @@ class Place extends Model
 
     public function blocks(){
         return $this->hasMany(PlaceBlock::class, 'place_id', 'id');
+    }
+
+    public function currentStatus()
+    {
+        if ($this->status !== 'available') {
+            return $this->status;
+        }
+
+        $now = now();
+
+        $booking = $this->bookings()
+            ->where('status', '!=', 'cancelled')
+            ->where('starts_at', '<=', $now)
+            ->where('ends_at', '>', $now->copy()->subMinutes(self::CLEANING_MINUTES))
+            ->exists();
+
+        if ($booking) {
+            return 'occupied';
+        }
+
+        $block = $this->blocks()
+            ->where('start_at', '<=', $now)
+            ->where('end_at', '>', $now)
+            ->exists();
+
+        if ($block) {
+            return 'maintenance';
+        }
+
+        return 'available';
     }
 
 }

@@ -7,6 +7,8 @@ use App\Models\PlaceBlock;
 use Livewire\Form;
 use App\Models\Booking;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class BookingForm extends Form
 {
@@ -37,14 +39,25 @@ class BookingForm extends Form
         ];
     }
 
-    public function checkOverlap()
+    private function checkPlaceStatus(Place $place)
     {
-        if($this->status === 'cancelled') {
-            return true;
+        if ($place->status === 'occupied') {
+            throw ValidationException::withMessages([
+                'form.place_id' => 'Место занято.',
+            ]);
         }
 
-        $start = Carbon::parse($this->starts_at)->subMinutes(10);
-        $end = Carbon::parse($this->ends_at)->addMinutes(10);
+        if ($place->status === 'maintenance'){
+            throw ValidationException::withMessages([
+                'form.place_id' => 'Место находится на обслуживании',
+            ]);
+        }
+    }
+
+    private function checkOverlap()
+    {
+        $start = Carbon::parse($this->starts_at)->subMinutes(Place::CLEANING_MINUTES);
+        $end = Carbon::parse($this->ends_at)->addMinutes(Place::CLEANING_MINUTES);
 
         $bookings = Booking::where('place_id', $this->place_id)
             ->where('status', '!=', 'cancelled')
@@ -55,23 +68,33 @@ class BookingForm extends Form
             $bookings->where('id', '!=', $this->booking->id);
         }
 
-        if($bookings->exists()){
-            $this->addError('place_id', 'Место заблокировано на выбранное время.');
-
-            return false;
+        if ($bookings->exists()) {
+            throw ValidationException::withMessages([
+                'form.place_id' => 'Место уже забронировано или требуется время на уборку.',
+            ]);
         }
 
         $blocks = PlaceBlock::where('place_id', $this->place_id)
-            ->where('start_at', '<', $this->ends_at)
+            ->where('start_at', '<', $end)
             ->where('end_at', '>', $this->starts_at);
 
         if ($blocks->exists()) {
-            $this->addError('place_id', 'Место заблокировано на выбранное время.');
+            throw ValidationException::withMessages([
+                'form.place_id' => 'Место заблокировано на выбранное время.',
+            ]);
+        }
+    }
 
-            return false;
+    private function checkAvailability()
+    {
+        if ($this->status === 'cancelled') {
+            return;
         }
 
-        return true;
+        $place = Place::lockForUpdate()->findOrFail($this->place_id);
+
+        $this->checkPlaceStatus($place);
+        $this->checkOverlap();
     }
 
     public function store()
@@ -81,40 +104,39 @@ class BookingForm extends Form
 
         $this->validate($rules);
 
-        if (!$this->checkOverlap()){
-            return false;
-        }
+        DB::transaction(function () {
 
-        Booking::create([
-            'user_id' => $this->user_id,
-            'place_id' => $this->place_id,
-            'tariff_id' => $this->tariff_id,
-            'starts_at' => $this->starts_at,
-            'ends_at' => $this->ends_at,
-            'status' => $this->status,
-        ]);
+            $this->checkAvailability();
+
+            Booking::create([
+                'user_id' => $this->user_id,
+                'place_id' => $this->place_id,
+                'tariff_id' => $this->tariff_id,
+                'starts_at' => $this->starts_at,
+                'ends_at' => $this->ends_at,
+                'status' => $this->status,
+            ]);
+        });
 
         $this->reset();
-        return true;
     }
 
     public function update()
     {
         $this->validate();
 
-        if (!$this->checkOverlap()){
-            return false;
-        }
+        DB::transaction(function () {
 
-        $this->booking->update([
-            'user_id' => $this->user_id,
-            'place_id' => $this->place_id,
-            'tariff_id' => $this->tariff_id,
-            'starts_at' => $this->starts_at,
-            'ends_at' => $this->ends_at,
-            'status' => $this->status,
-        ]);
+            $this->checkAvailability();
 
-        return true;
+            $this->booking->update([
+                'user_id' => $this->user_id,
+                'place_id' => $this->place_id,
+                'tariff_id' => $this->tariff_id,
+                'starts_at' => $this->starts_at,
+                'ends_at' => $this->ends_at,
+                'status' => $this->status,
+            ]);
+        });
     }
 }
