@@ -2,16 +2,26 @@
 
 use App\Models\Place;
 use App\Models\Tariff;
-use Livewire\Attributes\Layout;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
-new #[Layout('layouts.main')] class extends Component {
-    public function with()
+new class extends Component {
+    use WithPagination;
+
+    public $rooms = [];
+
+    public function mount()
     {
-        return [
-            'rooms' => Place::orderBy('zone')->get(['zone', 'cpu', 'gpu', 'ram_gb'])->groupBy('zone'),
-            'tariffs' => Tariff::where('status', 'available')->orderBy('price')->get(),
-        ];
+        $this->rooms = Place::orderBy('zone')->orderBy('number')->get(['id', 'zone', 'cpu', 'gpu', 'ram_gb'])
+            ->toBase()->groupBy('zone');
+    }
+
+    #[Computed]
+    public function tariffs()
+    {
+        return Tariff::where('status', 'available')->orderBy('price')->orderBy('id')
+            ->paginate(8, ['*'], 'tariffs');
     }
 };
 ?>
@@ -63,16 +73,17 @@ new #[Layout('layouts.main')] class extends Component {
         <section class="pb-8">
             <h2 class="mb-4 text-2xl font-semibold tracking-tight">Тарифы</h2>
             <div class="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white px-4 sm:px-6">
-                @forelse($tariffs as $tariff)
+                @forelse($this->tariffs as $tariff)
                     <div class="grid grid-cols-[1fr_auto] items-center gap-x-3 py-4 sm:grid-cols-3">
-                        <h3 class="break-words font-medium">{{ $tariff->name }}</h3>
+                        <h3 class="break-words font-medium">{{ $tariff->name }} {{ $tariff->is_night ? '· 21:00–06:00' : '' }}</h3>
                         <span class="text-sm text-slate-500 max-sm:row-start-2">{{ ['vip' => 'VIP-зал', 'main' => 'Основной зал'][$tariff->zone] ?? 'Оба зала' }}</span>
-                        <span class="text-right font-semibold tabular-nums">{{ $tariff->price + 0 }} ₽</span>
+                        <span class="text-right font-semibold tabular-nums">{{ $tariff->price + 0 }} ₽/ч</span>
                     </div>
                 @empty
                     <p class="py-4">Доступных тарифов пока нет.</p>
                 @endforelse
             </div>
+            {{ $this->tariffs->links('components.pagination') }}
         </section>
     </div>
 </main>

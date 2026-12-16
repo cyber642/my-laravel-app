@@ -104,4 +104,20 @@ class PlaceForm extends Form
             $place->games()->sync($this->game_ids);
         });
     }
+
+    public static function delete($id)
+    {
+        abort_unless(auth()->user()->hasRole('admin'), 403);
+
+        DB::transaction(function () use ($id) {
+            $place = Place::lockForUpdate()->findOrFail($id);
+
+            if ($place->bookings()->exists() || $place->blocks()->exists()) {
+                throw ValidationException::withMessages(['delete' => 'У места есть бронирования или блокировки. Удаление недоступно.']);
+            }
+
+            $place->games()->detach();
+            $place->delete();
+        });
+    }
 }

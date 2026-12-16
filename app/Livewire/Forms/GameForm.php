@@ -58,4 +58,15 @@ class GameForm extends Form
         });
 
     }
+
+    public static function delete($id)
+    {
+        abort_unless(auth()->user()->hasAnyRole(['admin', 'manager']), 403);
+
+        DB::transaction(function () use ($id) {
+            $game = Game::lockForUpdate()->findOrFail($id);
+            $game->places()->detach();
+            $game->delete();
+        });
+    }
 }

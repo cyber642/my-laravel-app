@@ -70,4 +70,26 @@ class PasswordResetTest extends TestCase
             return true;
         });
     }
+
+    public function test_local_reset_link_copied_from_raw_mail(): void
+    {
+        $user = User::factory()->create();
+        $token = \Illuminate\Support\Facades\Password::createToken($user);
+        $copied = substr_replace($token, '=', 30, 0);
+        $this->get('/reset-password/'.$copied)->assertViewHas('token', $copied);
+
+        $this->app->instance('env', 'local');
+        $response = $this->get('/reset-password/'.$copied.'?email='.urlencode($user->email));
+        $response->assertOk()->assertSee('name="token" value="'.$token.'"', false);
+
+        $this->post('/reset-password', [
+            'email' => $user->email,
+            '_token' => session()->token(),
+            'token' => $response->viewData('token'),
+            'password' => 'new-test-password',
+            'password_confirmation' => 'new-test-password',
+        ])->assertSessionHasNoErrors()->assertRedirect(route('login'));
+
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('new-test-password', $user->fresh()->password));
+    }
 }

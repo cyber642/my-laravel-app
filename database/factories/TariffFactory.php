@@ -18,7 +18,7 @@ class TariffFactory extends Factory
     {
         return [
             'name' => fake()->randomElement([
-                'Ночной', 'Стандарт', 'Комфорт', 'VIP', 'Хеллоуин', 'Новогодний'
+                'Стандарт', 'Комфорт', 'VIP', 'Хеллоуин', 'Новогодний'
             ]),
             'description' => fake()->sentence(),
             'zone' => fake()->randomElement(['main', 'vip', '']),

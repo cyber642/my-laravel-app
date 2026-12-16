@@ -13,6 +13,7 @@ class TariffSeeder extends Seeder
      */
     public function run(): void
     {
-        Tariff::factory(5)->create();
+        Tariff::factory(4)->create();
+        Tariff::create(['name' => 'Ночной', 'price' => 150, 'is_night' => true]);
     }
 }

@@ -5,14 +5,14 @@ use App\Models\Game;
 use App\Models\Place;
 use Livewire\Component;
 
-new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
+new class extends Component {
     public Place $place;
     public PlaceForm $form;
     public $games = [];
 
     public function mount()
     {
-        $this->games = Game::all();
+        $this->games = Game::orderBy('name')->orderBy('id')->get();
 
         $this->form->number = $this->place->number;
         $this->form->zone = $this->place->zone;

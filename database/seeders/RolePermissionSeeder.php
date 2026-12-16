@@ -19,7 +19,7 @@ class RolePermissionSeeder extends Seeder
         //создаём роли
         $admin = Role::create(['name' => 'admin']);
         $manager = Role::create(['name' => 'manager']);
-        $client = Role::create(['name' => 'client']);
+        $client = Role::findOrCreate('client', 'web');
 
         //создаём права
         Permission::create(['name' =>'manage games']);
@@ -55,7 +55,7 @@ class RolePermissionSeeder extends Seeder
             'email' => 'admin@example.ru',
             'password' => Hash::make('password'),
         ]);
-        $user->assignRole('admin');
+        $user->syncRoles(['admin']);
 
 
         $clientUser = User::create([
@@ -63,10 +63,13 @@ class RolePermissionSeeder extends Seeder
             'email' => 'client@example.ru',
             'password' => Hash::make('password'),
         ]);
-        $clientUser->assignRole('client');
         $clientUser->depositFloat(1000);
 
-
-
+        $user = User::create([
+            'name' => 'manager',
+            'email' => 'manager@example.ru',
+            'password' => Hash::make('password'),
+        ]);
+        $user->syncRoles(['manager']);
     }
 }

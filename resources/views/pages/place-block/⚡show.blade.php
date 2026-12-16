@@ -3,7 +3,7 @@
 use App\Models\PlaceBlock;
 use Livewire\Component;
 
-new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
+new class extends Component {
 
     public PlaceBlock $placeBlock;
 
@@ -44,7 +44,7 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
         @if(auth()->user()->hasRole('admin'))
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 py-4 text-sm font-medium">
                 <a href="{{ route('placeBlock.edit', $placeBlock->id) }}" class="rounded-lg bg-[#313545] px-5 py-3 text-white hover:bg-slate-900">Изменить</a>
-                <button wire:click="delete" wire:confirm="Отменить блокировку?" class="rounded-lg px-4 py-3 text-rose-700 hover:bg-rose-50">Отменить блокировку</button>
+                <button wire:click="delete" wire:confirm="Удалить блокировку?" class="rounded-lg px-4 py-3 text-rose-700 hover:bg-rose-50">Удалить блокировку</button>
             </div>
         @endif
     </section>

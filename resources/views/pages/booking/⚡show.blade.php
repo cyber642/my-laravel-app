@@ -1,9 +1,10 @@
 <?php
 
+use App\Livewire\Forms\BookingForm;
 use App\Models\Booking;
 use Livewire\Component;
 
-new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
+new class extends Component {
     public Booking $booking;
 
     public function mount()
@@ -16,9 +17,8 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
 
     public function delete()
     {
-        abort_unless(auth()->user()->hasAnyRole(['admin', 'manager']), 403);
+        BookingForm::delete($this->booking->id);
 
-        $this->booking->delete();
         return redirect()->route('booking.index');
     }
 };
@@ -45,11 +45,19 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
                 <dt class="text-slate-500">Статус</dt>
                 <dd class="min-w-0 break-words font-medium">{{ ['confirmed'=>'Подтверждено', 'completed'=>'Завершено', 'cancelled'=>'Отменено'][$booking->status] ?? $booking->status }}</dd>
             </div>
+            @if($booking->paid_amount !== null)
+                <div class="grid gap-1 py-4 sm:grid-cols-[11rem_1fr]">
+                    <dt class="text-slate-500">Кошелёк</dt>
+                    <dd>{{ $booking->refunded_at ? 'Возвращено' : 'Оплачено' }} {{ $booking->paid_amount }} ₽</dd>
+                </div>
+            @endif
         </dl>
         @if(auth()->user()->hasAnyRole(['admin', 'manager']))
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 py-4 text-sm font-medium">
                 <a href="{{ route('booking.edit', $booking->id) }}" class="rounded-lg bg-[#313545] px-5 py-3 text-white hover:bg-slate-900">Изменить</a>
-                <button wire:click="delete" wire:confirm="Удалить запись?" class="rounded-lg px-4 py-3 text-rose-700 hover:bg-rose-50">Удалить</button>
+                @if($booking->paid_amount === null)
+                <button wire:click="delete" wire:confirm="Удалить бронь?" class="rounded-lg px-4 py-3 text-rose-700 hover:bg-rose-50">Удалить</button>
+                @endif
             </div>
         @endif
     </section>

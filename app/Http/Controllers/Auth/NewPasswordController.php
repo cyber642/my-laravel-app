@@ -19,7 +19,13 @@ class NewPasswordController extends Controller
      */
     public function create(Request $request): View
     {
-        return view('auth.reset-password', ['request' => $request]);
+        $token = $request->route('token');
+
+        if (app()->environment('local') && preg_match('/^(?=.{65}$)[a-f0-9]+=[a-f0-9]+$/D', $token)) {
+            $token = str_replace('=', '', $token);
+        }
+
+        return view('auth.reset-password', compact('request', 'token'));
     }
 
     /**

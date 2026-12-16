@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use mysql_xdevapi\Table;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Tariff extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
+
+    protected $casts = ['is_night' => 'boolean'];
 
     protected $guarded = false;
     protected $table = 'tariffs';

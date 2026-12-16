@@ -4,8 +4,14 @@ use App\Livewire\Forms\GameForm;
 use App\Models\Place;
 use Livewire\Component;
 
-new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
+new class extends Component {
     public GameForm $form;
+    public array $places = [];
+
+    public function mount()
+    {
+        $this->places = Place::orderBy('number')->get(['id', 'number', 'zone'])->toArray();
+    }
 
     public function save()
     {
@@ -23,11 +29,11 @@ new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
     <fieldset class="sm:col-span-2">
         <legend class="mb-3 text-sm font-medium">Компьютеры с этой игрой</legend>
         <div class="grid max-h-64 gap-2 overflow-y-auto sm:grid-cols-2">
-            @forelse(\App\Models\Place::orderBy('number')->get() as $place)
+            @forelse($places as $place)
                 <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-slate-50 p-3 text-sm hover:bg-teal-50">
                     <input type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600"
-                           wire:model="form.places" value="{{ $place->id }}">
-                    ПК №{{ $place->number }} · {{ $place->zone === 'vip' ? 'VIP' : 'Основной зал' }}
+                           wire:model="form.places" value="{{ $place['id'] }}">
+                    ПК №{{ $place['number'] }} · {{ $place['zone'] === 'vip' ? 'VIP' : 'Основной зал' }}
                 </label>
             @empty
                 <p class="text-sm text-slate-500">Список пуст.</p>

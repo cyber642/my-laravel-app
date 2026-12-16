@@ -4,13 +4,13 @@ use App\Livewire\Forms\PlaceForm;
 use App\Models\Game;
 use Livewire\Component;
 
-new #[\Livewire\Attributes\Layout("layouts.main")] class extends Component {
+new class extends Component {
     public PlaceForm $form;
     public $games = [];
 
     public function mount()
     {
-        $this->games = Game::all();
+        $this->games = Game::orderBy('name')->orderBy('id')->get();
     }
 
     public function save()

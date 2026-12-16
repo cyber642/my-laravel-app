@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\User;
+use Spatie\Permission\Models\Role;
 
 class UserObserver
 {
@@ -12,6 +13,7 @@ class UserObserver
     public function created(User $user): void
     {
         $user->wallet->save();
+        $user->assignRole(Role::findOrCreate('client', 'web'));
     }
 
     /**
